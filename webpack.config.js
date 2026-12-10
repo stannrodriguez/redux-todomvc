@@ -1,20 +1,19 @@
 var webpack = require('webpack'); // Requiring the webpack lib
 
 module.exports = {
+  mode: 'development',
   entry: [
-    'webpack-dev-server/client?http://localhost:8080', // Setting the URL for the hot reload
-    'webpack/hot/only-dev-server', // Reload only the dev server
     './src/index.js'
   ],
   module: {
-    loaders: [{
+    rules: [{
       test: /\.jsx?$/,
       exclude: /node_modules/,
-      loader: 'react-hot!babel' // Include the react-hot loader
+      use: ['react-hot-loader', 'babel-loader'] // Include the react-hot loader
     }]
   },
   resolve: {
-    extensions: ['', '.js', '.jsx']
+    extensions: ['.js', '.jsx']
   },
   output: {
     path: __dirname + '/dist',
@@ -22,7 +21,7 @@ module.exports = {
     filename: 'bundle.js'
   },
   devServer: {
-    contentBase: './dist',
+    static: './dist',
     hot: true // Activate hot loading
   },
   plugins: [
